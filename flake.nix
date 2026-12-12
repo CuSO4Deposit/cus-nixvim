@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixvim.url = "github:nix-community/nixvim";
     agdalicious = {
-      url = "github:Quoteme/agdalicious";
+      url = "github:CuSO4Deposit/agdalicious/9218103436885c1b2214e414d27b271b98a13a6e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-packages = {

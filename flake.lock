@@ -26,16 +26,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795998503,
-        "narHash": "sha256-gJnRL2vFRX4Zr6ZSBrPmh2kEBkcXe5cUvc3dUKbHJHc=",
-        "owner": "Quoteme",
+        "lastModified": 1797069339,
+        "narHash": "sha256-8QWrN+YGaK76Hh3Sdme70RnHiR3i/QN8uHhMR7FKQ94=",
+        "owner": "CuSO4Deposit",
         "repo": "agdalicious",
-        "rev": "9c32513e6d502b65a91e9557b784f5d279bef096",
+        "rev": "9218103436885c1b2214e414d27b271b98a13a6e",
         "type": "github"
       },
       "original": {
-        "owner": "Quoteme",
+        "owner": "CuSO4Deposit",
         "repo": "agdalicious",
+        "rev": "9218103436885c1b2214e414d27b271b98a13a6e",
         "type": "github"
       }
     },
