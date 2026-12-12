@@ -32,6 +32,7 @@
       gi = "implementation";
       K = "hover";
       "<F2>" = "rename";
+      "<leader>a" = "code_action";
     };
   };
   servers = {

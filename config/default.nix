@@ -59,6 +59,34 @@ in
 
   extraConfigLua = ''
     require("agdalicious").setup({})
+
+    local function agda_action(title)
+      return function()
+        vim.lsp.buf.code_action({
+          apply = true,
+          filter = function(a)
+            return a.title == title
+          end,
+        })
+      end
+    end
+
+    vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+      pattern = { "*.agda", "*.lagda", "*.lagda.*" },
+      callback = function(ev)
+        vim.keymap.set("n", "<leader>c", agda_action("Case split"), {
+          buffer = ev.buf,
+          desc = "Agda: case split",
+        })
+        vim.keymap.set("n", "<leader>r", agda_action("Refine"), {
+          buffer = ev.buf,
+          desc = "Agda: refine",
+        })
+        vim.keymap.set("n", "<leader>i", function()
+          require("agdalicious.infoview").toggle()
+        end, { buffer = ev.buf, desc = "Agda: infoview" })
+      end,
+    })
   '';
 
   imports = [
