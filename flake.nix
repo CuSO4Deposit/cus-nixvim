@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nixvim.url = "github:nix-community/nixvim";
+    agdalicious = {
+      url = "github:Quoteme/agdalicious";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nur-packages = {
       url = "github:CuSO4Deposit/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -33,6 +37,7 @@
           config = import ./config {
             inherit pkgs;
             racketLanguageServer = inputs.nur-packages.packages.${system}.racket-language-server;
+            agdaliciousNvim = inputs.agdalicious.packages.${system}.agdalicious-nvim;
           };
           nixvim' = nixvim.legacyPackages."${system}";
           nvim = nixvim'.makeNixvim config;

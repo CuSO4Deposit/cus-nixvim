@@ -44,4 +44,5 @@ nix develop        # Enter devShell (with pre-commit hooks)
 - `flake.nix` uses flake-parts, supporting 4 systems (aarch64/x86_64 x darwin/linux).
 - `extraPlugins` is for vim plugins not in the nixvim plugin system (e.g. vim-beancount).
 - `extraPackages` is for external tools needed on PATH (e.g. protobuf).
+- Agda support uses the external `agdalicious` plugin; its `agdalicious-lsp` server is expected on PATH from the project's devshell, not from nixvim.
 - Commented-out plugins (markview, nvim-surround) indicate past attempts with issues — be cautious before re-enabling.

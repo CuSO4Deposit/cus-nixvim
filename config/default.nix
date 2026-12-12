@@ -1,5 +1,42 @@
-{ pkgs, racketLanguageServer, ... }:
+{
+  pkgs,
+  racketLanguageServer,
+  agdaliciousNvim,
+  ...
+}:
 
+let
+  wakatimeCli = pkgs.writeShellApplication {
+    name = "wakatime-cli-lagda";
+    text = ''
+      realCli="''${WAKATIME_CLI:-$HOME/.wakatime/wakatime-cli}"
+      if [ ! -x "$realCli" ]; then
+        realCli="$(type -P wakatime-cli || true)"
+      fi
+      if [ -z "$realCli" ] || [ ! -x "$realCli" ]; then
+        echo "wakatime-cli not found" >&2
+        exit 1
+      fi
+
+      entity=""
+      previous=""
+      for argument in "$@"; do
+        if [ "$previous" = "--entity" ]; then
+          entity="$argument"
+        fi
+        previous="$argument"
+      done
+
+      case "$entity" in
+        *.agda | *.lagda*)
+          exec "$realCli" "$@" --language Agda
+          ;;
+      esac
+
+      exec "$realCli" "$@"
+    '';
+  };
+in
 {
   autoCmd = [
     {
@@ -20,12 +57,17 @@
     };
   };
 
+  extraConfigLua = ''
+    require("agdalicious").setup({})
+  '';
+
   imports = [
     ./files.nix
   ];
 
   globals = {
     mapleader = " ";
+    wakatime_CLIPath = "${wakatimeCli}/bin/wakatime-cli-lagda";
   };
 
   opts = {
@@ -94,5 +136,6 @@
   extraPlugins = with pkgs.vimPlugins; [
     vim-beancount
     cmp-beancount
+    agdaliciousNvim
   ];
 }
