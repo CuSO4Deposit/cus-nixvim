@@ -143,6 +143,7 @@ in
         "treesitter"
         "wakatime"
         "web-devicons" # for telescope
+        "which-key"
         "zig"
       ];
     in
