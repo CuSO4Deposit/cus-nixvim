@@ -99,7 +99,7 @@ in
   };
 
   opts = {
-    ambiwidth = "double"; # show east asian char as double width
+    ambiwidth = "single";
     autochdir = true; # auto change shell dir when file changes
     autoindent = true;
     cindent = true;
