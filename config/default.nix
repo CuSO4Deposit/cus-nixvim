@@ -135,6 +135,7 @@ in
         "lspkind"
         "lualine"
         "luasnip"
+        "md-table-tidy"
         "minuet"
         "nvim-surround"
         "rainbow-delimiters"
